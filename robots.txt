@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://agenciablu.com/sitemap.xml

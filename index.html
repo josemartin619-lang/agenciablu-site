@@ -1,6 +1,6 @@
 <!doctype html><html lang="es"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 
-<title>Agencia Blu</title><meta name="description" content="Blu rediseña los procesos de tu empresa, implementa CRM, automatizaciones y agentes de IA, y capacita a tu equipo."><meta property="og:title" content="Agencia Blu"><meta property="og:description" content="Operaciones, CRM e inteligencia artificial para empresas que quieren crecer."><meta property="og:type" content="website"><meta property="og:url" content="https://agenciablu.com/"><meta property="og:image" content="https://agenciablu.com/hand-robot.png"><link rel="canonical" href="https://agenciablu.com/">
+<title>Agencia Blu</title><meta name="description" content="Blu rediseña los procesos de tu empresa, implementa CRM, automatizaciones y agentes de IA, y capacita a tu equipo."><meta property="og:title" content="Agencia Blu"><meta property="og:description" content="Operaciones, CRM e inteligencia artificial para empresas que quieren crecer."><meta property="og:type" content="website"><meta property="og:url" content="https://agenciablu.com/"><meta property="og:image" content="https://agenciablu.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="es_EC"><meta property="og:site_name" content="Agencia Blu"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://agenciablu.com/og.jpg"><script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Agencia Blu","legalName":"AGENCIA BLUIA S.A.S.","url":"https://agenciablu.com/","email":"admin@agenciablu.com","areaServed":["EC","US","AE","SA","QA","BH","KW","OM"],"address":{"@type":"PostalAddress","addressLocality":"Guayaquil","addressCountry":"EC"},"description":"Rediseño de procesos, CRM, automatizaciones y agentes de IA, y capacitación de equipos."}</script><link rel="canonical" href="https://agenciablu.com/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2226%22%20fill%3D%22%23C3DDF7%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2220%22%20width%3D%2280%22%20height%3D%2276%22%20rx%3D%2221%22%20fill%3D%22%235AABEC%22/%3E%3Crect%20x%3D%2232%22%20y%3D%2242%22%20width%3D%2260%22%20height%3D%2252%22%20rx%3D%2216%22%20fill%3D%22%233366F0%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2263%22%20width%3D%2238%22%20height%3D%2233%22%20rx%3D%2210%22%20fill%3D%22%2313285E%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -627,6 +627,30 @@ body{font-size:16px}
 .bub .op{border-top:1px solid rgba(255,255,255,.1);color:#53bdeb}
 .typing{background:#202c33}.typing i{background:#8696a0}
 
+
+/* ---------- lead form ---------- */
+.lead-form{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);margin-top:clamp(48px,7vw,104px);align-items:start}
+@media (max-width:760px){.lead-form{grid-template-columns:1fr}}
+.lead-form h3{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.2vw,46px);line-height:1.08;margin:14px 0 16px;max-width:14ch}
+.lead-form .lf-intro p:not(.lbl){color:#36342E;font-size:16px;line-height:1.6;max-width:36ch;margin:0}
+#lf{display:grid;gap:22px}
+#lf label{display:grid;gap:8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:500}
+#lf input,#lf textarea{font:400 17px/1.5 var(--body);color:var(--fg);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0 10px;letter-spacing:0;text-transform:none;outline:none;transition:border-color .2s}
+#lf textarea{resize:vertical;min-height:84px}
+#lf input:focus,#lf textarea:focus{border-bottom-color:var(--fg)}
+#lf input::placeholder{color:#A9A598}
+#lf .lf-two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:520px){#lf .lf-two{grid-template-columns:1fr}}
+#lf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#lf .lf-ok{display:flex;gap:12px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:14px;line-height:1.5;color:#36342E;font-weight:400}
+#lf .lf-ok input{width:16px;height:16px;margin:3px 0 0;accent-color:var(--fg);flex:none}
+#lf .lf-ok a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+#lf .lf-send{justify-self:start;font:500 13px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;background:var(--fg);color:var(--white);border:0;padding:18px 34px;cursor:pointer;transition:background .2s}
+#lf .lf-send:hover{background:var(--accent)}
+#lf .lf-send[disabled]{opacity:.5;cursor:default}
+#lf .lf-msg{margin:0;font-size:15px;line-height:1.5;color:#36342E;min-height:1.5em}
+#lf .lf-msg.bad{color:#8A2A1D}
+#lf .bad-field{border-bottom-color:#8A2A1D}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="blu-mark" viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="#C3DDF7"/><rect x="16" y="20" width="80" height="76" rx="21" fill="#5AABEC"/><rect x="32" y="42" width="60" height="52" rx="16" fill="#3366F0"/><rect x="48" y="63" width="38" height="33" rx="10" fill="#13285E"/></symbol></svg>
@@ -958,13 +982,33 @@ body{font-size:16px}
           <div class="over"><div>
             <h2 class="h2"><span class="es">Empieza con un <em>diagnóstico.</em></span><span class="en">Start with a <em>diagnostic.</em></span></h2>
             <p><span class="es">La primera conversación no tiene costo. Entendemos tu operación y te decimos con honestidad si la IA te conviene.</span><span class="en">The first conversation is free. We learn how you operate and tell you honestly whether AI is worth it for you.</span></p>
-            <a class="btn" href="mailto:admin@agenciablu.com"><span class="glow" aria-hidden="true"></span><span class="es">Escríbenos</span><span class="en">Get in touch</span></a>
+            <a class="btn" href="#formulario"><span class="glow" aria-hidden="true"></span><span class="es">Agenda tu diagnóstico</span><span class="en">Book your diagnostic</span></a>
             <div class="lines"><span style="user-select:all">admin@agenciablu.com</span><span style="color:var(--muted)">Guayaquil, Ecuador</span></div>
           </div></div>
         </div>
+        <div class="lead-form" id="formulario">
+          <div class="lf-intro">
+            <p class="lbl"><span class="es">Diagnóstico sin costo</span><span class="en">Free diagnostic</span></p>
+            <h3 class="disp"><span class="es">Cuéntanos qué te quita tiempo.</span><span class="en">Tell us what eats your time.</span></h3>
+            <p><span class="es">Te escribimos en menos de un día hábil para agendar una conversación de 30 minutos.</span><span class="en">We reply within one business day to book a 30-minute conversation.</span></p>
+          </div>
+          <form id="lf" novalidate>
+            <label><span class="es">Nombre</span><span class="en">Name</span><input name="nombre" autocomplete="name" required maxlength="120"></label>
+            <label><span class="es">Empresa</span><span class="en">Company</span><input name="empresa" autocomplete="organization" maxlength="160"></label>
+            <div class="lf-two">
+              <label><span class="es">WhatsApp</span><span class="en">WhatsApp</span><input name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" placeholder="+593"></label>
+              <label><span class="es">Correo</span><span class="en">Email</span><input name="correo" type="email" autocomplete="email" maxlength="160"></label>
+            </div>
+            <label><span class="es">¿Qué proceso te gustaría arreglar primero?</span><span class="en">Which process would you fix first?</span><textarea name="mensaje" rows="3" maxlength="2000"></textarea></label>
+            <label class="hp" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off"></label>
+            <label class="lf-ok"><input type="checkbox" name="acepto" required><span><span class="es">Acepto que Agencia Blu use estos datos para contactarme, según la <a href="/privacidad.html">política de privacidad</a>.</span><span class="en">I agree that Agencia Blu may use this information to contact me, under the <a href="/privacidad.html">privacy policy</a>.</span></span></label>
+            <button class="lf-send" type="submit"><span class="es">Enviar</span><span class="en">Send</span></button>
+            <p class="lf-msg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
       </section>
 
-      <footer><span class="brand"><span class="logo"><svg class="mark" aria-hidden="true"><use href="#blu-mark"/></svg><span class="word"><span class="ag">Agencia</span><span class="blu">Blu</span></span></span></span><span style="display:flex;gap:22px;flex-wrap:wrap"><a href="https://consola.agenciablu.com" target="_top" style="text-decoration:underline;text-underline-offset:4px"><span class="es">Portal de clientes</span><span class="en">Client portal</span></a><span>© 2026 · Guayaquil, Ecuador</span></span></footer>
+      <footer><span class="brand"><span class="logo"><svg class="mark" aria-hidden="true"><use href="#blu-mark"/></svg><span class="word"><span class="ag">Agencia</span><span class="blu">Blu</span></span></span></span><span style="display:flex;gap:22px;flex-wrap:wrap"><a href="https://consola.agenciablu.com" target="_top" style="text-decoration:underline;text-underline-offset:4px"><span class="es">Portal de clientes</span><span class="en">Client portal</span></a><a href="/privacidad.html" style="text-decoration:underline;text-underline-offset:4px"><span class="es">Privacidad</span><span class="en">Privacy</span></a><a href="mailto:admin@agenciablu.com">admin@agenciablu.com</a><span>© 2026 · AGENCIA BLUIA S.A.S. · Guayaquil, Ecuador</span></span></footer>
     </main>
   </div>
 </div>
@@ -1738,4 +1782,28 @@ body{font-size:16px}
 })();
 </script>
 
+
+<script>
+(function(){
+  var f=document.getElementById('lf'); if(!f) return;
+  var SB='https://iodljeikkzwiozbslmku.supabase.co', KEY='sb_publishable_s8HXMYPEyrjMnexrhRA0JA_vldoiYk3';
+  var msg=f.querySelector('.lf-msg'), btn=f.querySelector('.lf-send');
+  function en(){ return document.documentElement.getAttribute('lang')==='en'; }
+  function say(es,eng,bad){ msg.textContent=en()?eng:es; msg.classList.toggle('bad',!!bad); }
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d={}; Array.prototype.forEach.call(f.elements,function(el){ if(el.name) d[el.name]=el.type==='checkbox'?el.checked:el.value.trim(); });
+    Array.prototype.forEach.call(f.querySelectorAll('.bad-field'),function(x){x.classList.remove('bad-field')});
+    if(!d.nombre){ f.nombre.classList.add('bad-field'); f.nombre.focus(); return say('Escribe tu nombre.','Please add your name.',1); }
+    if(!d.telefono && !d.correo){ f.telefono.classList.add('bad-field'); f.correo.classList.add('bad-field'); return say('Déjanos un WhatsApp o un correo para responderte.','Leave a WhatsApp number or an email so we can reply.',1); }
+    if(d.correo && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.correo)){ f.correo.classList.add('bad-field'); return say('Revisa el correo.','Please check the email.',1); }
+    if(!d.acepto) return say('Para enviarlo, acepta la política de privacidad.','To send it, please accept the privacy policy.',1);
+    btn.disabled=true; say('Enviando…','Sending…');
+    fetch(SB+'/rest/v1/rpc/submit_lead',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({p:{nombre:d.nombre,empresa:d.empresa,telefono:d.telefono,correo:d.correo,mensaje:d.mensaje,web:d.web,idioma:en()?'en':'es',pagina:location.pathname}})})
+      .then(function(r){ if(!r.ok) throw new Error(r.status); f.reset(); say('Recibido. Te escribimos en menos de un día hábil.','Received. We will reply within one business day.'); })
+      .catch(function(){ say('No se pudo enviar. Escríbenos a admin@agenciablu.com.','It could not be sent. Please email admin@agenciablu.com.',1); })
+      .then(function(){ btn.disabled=false; });
+  });
+})();
+</script>
 </body></html>
