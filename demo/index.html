@@ -154,6 +154,9 @@ h2 em{font-style:italic;color:var(--blu)}
 .qrow b{line-height:1.35}
 .trx{margin-top:14px;padding-top:4px}
 .trx>b{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.trxh{display:flex;justify-content:space-between;align-items:center}
+.trxh>b{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.ghost.sm{padding:5px 12px;font-size:12.5px}
 .trxbox{max-height:96px;min-height:44px;overflow-y:auto;font-size:14px;line-height:1.5;color:var(--mute);margin-top:6px}
 #trxP{color:var(--ink)}
 .sv{border-bottom:1px solid var(--line);padding:12px 0}
@@ -213,7 +216,7 @@ h2 em{font-style:italic;color:var(--blu)}
           <div class="qrow"><span class="n">15</span><div><b data-en="Agreed next step, with date and time">Siguiente paso acordado, con fecha y hora</b><small class="hint" data-en="Proposal, second visit or trial. Do not leave without a date.">Propuesta, segunda visita o prueba. No salga sin una fecha.</small><input class="qa" id="qa15" placeholder="Nota" data-ph-en="Note"></div></div>
           <div class="qrow"><span class="n">16</span><div><b data-en="Phone or WhatsApp, and the best time to follow up">Teléfono o WhatsApp, y mejor hora para el seguimiento</b><small class="hint" data-en="Confirm the number before you leave.">Confirme el número antes de irse.</small><input class="qa" id="qa16" placeholder="Nota" data-ph-en="Note"></div></div>
         </details>
-        <div class="trx"><b data-en="Transcript">Transcripción</b><div class="trxbox" id="trxBox"><span id="trx"></span> <span id="trxP"></span></div></div>
+        <div class="trx"><div class="trxh"><b data-en="Transcript">Transcripción</b><button type="button" class="ghost sm" id="bTrxDel" data-en="Clear">Borrar</button></div><div class="trxbox" id="trxBox"><span id="trx"></span> <span id="trxP"></span></div></div>
       </div>
       <div id="pSaved" hidden></div>
     </div>
@@ -741,7 +744,14 @@ function renderSaved(){const box=$('#pSaved');box.textContent='';const loc=lsGet
     x.onclick=async()=>{if(!x.dataset.sure){x.dataset.sure='1';x.textContent=L('¿Eliminar para siempre? Toque otra vez','Delete for good? Tap again');setTimeout(()=>{if(x.isConnected){delete x.dataset.sure;x.textContent=L('Eliminar','Delete')}},4000);return}
       lsSet('blu.sessions',lsGet('blu.sessions',[]).filter(s=>s.id!==r.id));cloud=cloud.filter(s=>s.id!==r.id);renderSaved();
       if(db&&r.synced){try{await db.collection('sessions').doc(r.id).delete()}catch(e){}}};
-    d.append(s,el('pre','',txt),c,x);box.append(d)})}
+    d.append(s,el('pre','',txt),c);
+    if((r.transcript||[]).length){const y=el('button','ghost',L('Borrar transcripción','Delete transcript'));y.style.marginLeft='8px';
+      twoTap(y,()=>L('Borrar transcripción','Delete transcript'),()=>L('¿Borrar la transcripción? Toque otra vez','Delete the transcript? Tap again'),async()=>{
+        lsSet('blu.sessions',lsGet('blu.sessions',[]).map(s=>s.id===r.id?{...s,transcript:[]}:s));cloud=cloud.map(s=>s.id===r.id?{...s,transcript:[]}:s);renderSaved();
+        if(db&&r.synced){try{await db.collection('sessions').doc(r.id).update({transcript:[]})}catch(e){}}});d.append(y)}
+    d.append(x);box.append(d)})}
+function twoTap(b,lab,ask,fn){b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure='1';b.textContent=ask();setTimeout(()=>{if(b.isConnected&&b.dataset.sure){delete b.dataset.sure;b.textContent=lab()}},4000);return}delete b.dataset.sure;b.textContent=lab();fn()}}
+twoTap($('#bTrxDel'),()=>L('Borrar','Clear'),()=>L('¿Borrar? Toque otra vez','Clear? Tap again'),()=>{if(ses){ses.transcript=[];persist()}$('#trx').textContent='';$('#trxP').textContent=''});
 async function loadCloud(){if(!db)return;try{const q=await db.collection('sessions').orderBy('start','desc').limit(30).get();cloud=q.docs.map(d=>({id:d.id,...d.data(),synced:true}));renderSaved()}catch(e){}}
 $('#sf').onsubmit=e=>{e.preventDefault();const place=$('#fPlace').value.trim(),person=$('#fPerson').value.trim(),role=$('#fRole').value.trim();
   if(!place||!person){$('#sErr').hidden=false;return}$('#sErr').hidden=true;
