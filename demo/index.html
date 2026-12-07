@@ -717,6 +717,7 @@ let capsDone=false;function caps(){const cl=window.claude;if(capsDone||!cl||!cl.
     d.onState(({state})=>{listening=state==='listening';drawState()})}).catch(()=>{});
   cl.use('db').then(d=>{db=d;loadCloud()}).catch(()=>{})}
 caps();addEventListener('load',caps);
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>{navigator.serviceWorker.register('/demo/sw.js',{scope:'/demo/'}).catch(()=>{})});
 
 /* language */
 $$('[data-en]').forEach(el=>el._es=el.innerHTML);
