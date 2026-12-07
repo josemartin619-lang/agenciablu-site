@@ -24,5 +24,8 @@
    "type": "image/png",
    "purpose": "maskable"
   }
- ]
+ ],
+ "id": "/demo/",
+ "description": "Demostración de productos de Agencia Blu",
+ "orientation": "any"
 }
