@@ -136,7 +136,14 @@ h2 em{font-style:italic;color:var(--blu)}
 .qrow .n{width:26px;height:26px;border-radius:8px;background:#EAF2FD;color:var(--ink2);display:grid;place-items:center;font-size:13px;font-weight:600}
 .qrow b{display:block;font-size:14.5px;font-weight:600;margin:3px 0 6px}
 .qa{padding:9px 12px;font-size:15px}
-.trx{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qg{border-bottom:1px solid var(--line)}
+.qg summary{cursor:pointer;font-weight:600;font-size:15px;padding:12px 0;display:flex;justify-content:space-between;align-items:center;list-style:none}
+.qg summary::-webkit-details-marker{display:none}
+.qg summary span::before{content:"";display:inline-block;width:7px;height:7px;border-right:2px solid var(--blu);border-bottom:2px solid var(--blu);transform:rotate(-45deg);margin-right:12px;transition:transform .25s;vertical-align:2px}
+.qg[open] summary span::before{transform:rotate(45deg)}
+.qg summary small{color:var(--mute);font-weight:500;font-size:13px;font-variant-numeric:tabular-nums}
+.qg .qrow:last-child{margin-bottom:14px}
+.trx{margin-top:14px;padding-top:4px}
 .trx>b{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .trxbox{max-height:96px;min-height:44px;overflow-y:auto;font-size:14px;line-height:1.5;color:var(--mute);margin-top:6px}
 #trxP{color:var(--ink)}
@@ -173,11 +180,29 @@ h2 em{font-style:italic;color:var(--blu)}
     <div class="ses-r">
       <div class="tabs2"><button id="tGuide" aria-pressed="true" data-en="Interview">Entrevista</button><button id="tSaved" aria-pressed="false" data-en="Previous interviews">Entrevistas anteriores</button></div>
       <div id="pGuide">
-        <div class="qrow"><span class="n">1</span><div><b data-en="How do orders and enquiries reach you today?">¿Cómo les llegan hoy los pedidos y las consultas?</b><input class="qa" id="qa1" placeholder="Nota" data-ph-en="Note"></div></div>
-        <div class="qrow"><span class="n">2</span><div><b data-en="Which task takes the most time each week?">¿Qué tarea les quita más tiempo cada semana?</b><input class="qa" id="qa2" placeholder="Nota" data-ph-en="Note"></div></div>
-        <div class="qrow"><span class="n">3</span><div><b data-en="Which tools do you use today?">¿Qué herramientas usan hoy?</b><input class="qa" id="qa3" placeholder="Nota" data-ph-en="Note"></div></div>
-        <div class="qrow"><span class="n">4</span><div><b data-en="Who follows up with customers?">¿Quién hace el seguimiento a los clientes?</b><input class="qa" id="qa4" placeholder="Nota" data-ph-en="Note"></div></div>
-        <div class="qrow"><span class="n">5</span><div><b data-en="What would you like to happen on its own?">¿Qué les gustaría que pasara solo?</b><input class="qa" id="qa5" placeholder="Nota" data-ph-en="Note"></div></div>
+        <details class="qg" name="qg" open><summary><span data-en="The operation">La operación</span><small></small></summary>
+          <div class="qrow"><span class="n">1</span><div><b data-en="How do orders and enquiries reach you today?">¿Cómo les llegan hoy los pedidos y las consultas?</b><input class="qa" id="qa1" placeholder="Nota" data-ph-en="Note"></div></div>
+          <div class="qrow"><span class="n">2</span><div><b data-en="Which task takes the most time each week?">¿Qué tarea les quita más tiempo cada semana?</b><input class="qa" id="qa2" placeholder="Nota" data-ph-en="Note"></div></div>
+          <div class="qrow"><span class="n">3</span><div><b data-en="Which tools do you use today?">¿Qué herramientas usan hoy?</b><input class="qa" id="qa3" placeholder="Nota" data-ph-en="Note"></div></div>
+          <div class="qrow"><span class="n">4</span><div><b data-en="How many people deal with customers?">¿Cuántas personas atienden a los clientes?</b><input class="qa" id="qa4" placeholder="Nota" data-ph-en="Note"></div></div>
+        </details>
+        <details class="qg" name="qg"><summary><span data-en="Customers and sales">Clientes y ventas</span><small></small></summary>
+          <div class="qrow"><span class="n">5</span><div><b data-en="How many orders or enquiries do you get per week?">¿Cuántos pedidos o consultas reciben por semana?</b><input class="qa" id="qa5" placeholder="Nota" data-ph-en="Note"></div></div>
+          <div class="qrow"><span class="n">6</span><div><b data-en="Who follows up with customers?">¿Quién hace el seguimiento a los clientes?</b><input class="qa" id="qa6" placeholder="Nota" data-ph-en="Note"></div></div>
+          <div class="qrow"><span class="n">7</span><div><b data-en="What happens when someone writes after hours?">¿Qué pasa cuando alguien escribe fuera de horario?</b><input class="qa" id="qa7" placeholder="Nota" data-ph-en="Note"></div></div>
+          <div class="qrow"><span class="n">8</span><div><b data-en="Have you lost sales by replying late?">¿Han perdido ventas por responder tarde?</b><input class="qa" id="qa8" placeholder="Nota" data-ph-en="Note"></div></div>
+        </details>
+        <details class="qg" name="qg"><summary><span data-en="The decision">La decisión</span><small></small></summary>
+          <div class="qrow"><span class="n">9</span><div><b data-en="What would you like to happen on its own?">¿Qué les gustaría que pasara solo?</b><input class="qa" id="qa9" placeholder="Nota" data-ph-en="Note"></div></div>
+          <div class="qrow"><span class="n">10</span><div><b data-en="Have you tried a solution before? How did it go?">¿Han probado alguna solución antes? ¿Cómo les fue?</b><input class="qa" id="qa10" placeholder="Nota" data-ph-en="Note"></div></div>
+          <div class="qrow"><span class="n">11</span><div><b data-en="Who else is involved in a decision like this?">¿Quién más participa en una decisión como esta?</b><input class="qa" id="qa11" placeholder="Nota" data-ph-en="Note"></div></div>
+          <div class="qrow"><span class="n">12</span><div><b data-en="When would you like to have it working?">¿Para cuándo les gustaría tenerlo funcionando?</b><input class="qa" id="qa12" placeholder="Nota" data-ph-en="Note"></div></div>
+        </details>
+        <details class="qg" name="qg"><summary><span data-en="Wrap-up">Cierre</span><small></small></summary>
+          <div class="qrow"><span class="n">13</span><div><b data-en="Which product interested them most?">¿Qué producto le interesó más?</b><input class="qa" id="qa13" placeholder="Nota" data-ph-en="Note"></div></div>
+          <div class="qrow"><span class="n">14</span><div><b data-en="Agreed next step and date">Siguiente paso acordado y fecha</b><input class="qa" id="qa14" placeholder="Nota" data-ph-en="Note"></div></div>
+          <div class="qrow"><span class="n">15</span><div><b data-en="Phone or WhatsApp for follow-up">Teléfono o WhatsApp para el seguimiento</b><input class="qa" id="qa15" placeholder="Nota" data-ph-en="Note"></div></div>
+        </details>
         <div class="trx"><b data-en="Transcript">Transcripción</b><div class="trxbox" id="trxBox"><span id="trx"></span> <span id="trxP"></span></div></div>
       </div>
       <div id="pSaved" hidden></div>
@@ -714,11 +739,12 @@ $('#sf').onsubmit=e=>{e.preventDefault();const place=$('#fPlace').value.trim(),p
 async function stopSes(){if(!ses||stopping)return;stopping=true;if(dict&&listening){try{await dict.stop()}catch(e){}}
   const id=ses.id,rec=snapshot();ses=null;stopping=false;clearInterval(tickT);
   const all=lsGet('blu.sessions',[]);all.unshift({id,...rec});lsSet('blu.sessions',all.slice(0,30));try{localStorage.removeItem('blu.live')}catch(e){}
-  $('#sf').reset();$$('.qa').forEach(i=>i.value='');$('#trx').textContent='';$('#trxP').textContent='';drawSes();showTab(1);renderSaved();go(0);
+  $('#sf').reset();$$('.qa').forEach(i=>i.value='');qCount();$('#trx').textContent='';$('#trxP').textContent='';drawSes();showTab(1);renderSaved();go(0);
   if(db){try{await db.collection('sessions').doc(id).set(rec);cloud.unshift({id,...rec,synced:true});renderSaved()}catch(e){}}}
 $('#bStop1').onclick=stopSes;$('#bStop2').onclick=stopSes;$('#bResume').onclick=startDict;
 $('#bDemo').onclick=()=>go(1);$('#recPill').onclick=()=>{if(ses){go(0);return}if($('#fPlace').value.trim()&&$('#fPerson').value.trim())$('#sf').requestSubmit();else{go(0);$('#sErr').hidden=false}};
-$('#pGuide').addEventListener('change',persist);
+function qCount(){$$('.qg').forEach(g=>{const i=$$('.qa',g);g.querySelector('summary small').textContent=i.filter(x=>x.value.trim()).length+' / '+i.length})}
+$('#pGuide').addEventListener('change',persist);$('#pGuide').addEventListener('input',qCount);qCount();
 (function(){const lv=lsGet('blu.live',null);if(lv&&lv.start){const all=lsGet('blu.sessions',[]);all.unshift(lv);lsSet('blu.sessions',all.slice(0,30));try{localStorage.removeItem('blu.live')}catch(e){}}})();
 let capsDone=false;function caps(){const cl=window.claude;if(capsDone||!cl||!cl.use)return;capsDone=true;
   cl.use('dictation').then(d=>{dict=d;if(!d)return;
