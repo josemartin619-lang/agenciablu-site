@@ -171,7 +171,7 @@ h2 em{font-style:italic;color:var(--blu)}
       <p class="fine" data-en="Tell the person the conversation is being recorded before you start. It keeps recording through the demo until you press Stop.">Avise a la persona que la conversación se está registrando antes de empezar. Sigue grabando durante la demostración hasta que usted presione Detener.</p>
     </div>
     <div class="ses-r">
-      <div class="tabs2"><button id="tGuide" aria-pressed="true" data-en="Interview">Entrevista</button><button id="tSaved" aria-pressed="false" data-en="Saved">Guardadas</button></div>
+      <div class="tabs2"><button id="tGuide" aria-pressed="true" data-en="Interview">Entrevista</button><button id="tSaved" aria-pressed="false" data-en="Previous interviews">Entrevistas anteriores</button></div>
       <div id="pGuide">
         <div class="qrow"><span class="n">1</span><div><b data-en="How do orders and enquiries reach you today?">¿Cómo les llegan hoy los pedidos y las consultas?</b><input class="qa" id="qa1" placeholder="Nota" data-ph-en="Note"></div></div>
         <div class="qrow"><span class="n">2</span><div><b data-en="Which task takes the most time each week?">¿Qué tarea les quita más tiempo cada semana?</b><input class="qa" id="qa2" placeholder="Nota" data-ph-en="Note"></div></div>
@@ -696,7 +696,7 @@ function snapshot(){const n=Date.now(),tl=ses.timeline,sc={};tl.forEach((x,i)=>{
 function persist(){if(ses)lsSet('blu.live',{id:ses.id,...snapshot()})}
 function recText(r){return [r.place,r.person+(r.role?' · '+r.role:''),'',L('Notas','Notes')+':',...(r.notes||[]).map(n=>'- '+n.q+' '+n.a),'',L('Tiempo por pantalla','Time per screen')+':',...(r.screens||[]).map(x=>'- '+x.s+': '+mmss(x.sec*1000)),'',L('Transcripción','Transcript')+':',(r.transcript||[]).map(x=>'['+mmss(x.t)+' · '+x.s+'] '+x.x).join('\n')||'—'].join('\n')}
 function renderSaved(){const box=$('#pSaved');box.textContent='';const loc=lsGet('blu.sessions',[]),ids=new Set(cloud.map(c=>c.id)),all=[...cloud,...loc.filter(l=>!ids.has(l.id))].sort((a,b)=>b.start-a.start);
-  if(!all.length){box.append(el('p','fine',L('Todavía no hay sesiones guardadas.','No saved sessions yet.')));return}
+  if(!all.length){box.append(el('p','fine',L('Todavía no hay entrevistas anteriores.','No previous interviews yet.')));return}
   all.forEach(r=>{const d=el('details','sv'),s=el('summary','',(r.place||'')+' — '+(r.person||''));
     let when='';try{when=new Date(r.start).toLocaleString(lang==='es'?'es-EC':'en-US',{dateStyle:'medium',timeStyle:'short'})}catch(e){}
     s.append(el('small','',when+' · '+mmss(r.dur||0)+' · '+(r.synced?L('guardada en la nube','saved to the cloud'):L('solo en esta tableta','on this tablet only'))));
