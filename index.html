@@ -1847,7 +1847,16 @@ body{font-size:16px}
   upd();
   a.addEventListener('click',upd);
   new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-  setTimeout(function(){ a.classList.add('in'); if(fromCard) setTimeout(function(){ a.classList.add('wide'); },500); }, fromCard?350:1200);
+  if(fromCard){
+    setTimeout(function(){ a.classList.add('in'); setTimeout(function(){ a.classList.add('wide'); },500); },350);
+  } else {
+    // keep the opening animation clean: show once the first words (#intro) reach the screen, hide again back up in the hero
+    var first=document.getElementById('intro'), ticking=false;
+    var check=function(){ ticking=false; var on=!first || first.getBoundingClientRect().top < innerHeight*0.8; a.classList.toggle('in',on); a.tabIndex=on?0:-1; };
+    addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(check); } },{passive:true});
+    addEventListener('resize',check);
+    check();
+  }
   if(!fromCard){
     // ordinary visitors: label opens on hover/focus only
     a.addEventListener('mouseenter',function(){a.classList.add('wide')});
