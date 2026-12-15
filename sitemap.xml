@@ -1,5 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://agenciablu.com/</loc><lastmod>2026-11-04</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://agenciablu.com/</loc><lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://agenciablu.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenciablu.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agenciablu.com/"/></url>
+  <url><loc>https://agenciablu.com/en/</loc><lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://agenciablu.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenciablu.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agenciablu.com/"/></url>
+  <url><loc>https://agenciablu.com/servicios/automatizacion/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://agenciablu.com/servicios/asistente-whatsapp/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://agenciablu.com/servicios/crm/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://agenciablu.com/servicios/portal-de-clientes/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://agenciablu.com/servicios/sitios-web/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://agenciablu.com/servicios/talleres-de-ia/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://agenciablu.com/industrias/abogados/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://agenciablu.com/industrias/clinicas/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://agenciablu.com/privacidad.html</loc><lastmod>2026-11-04</lastmod></url>
 </urlset>
